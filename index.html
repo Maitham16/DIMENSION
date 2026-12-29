@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIMENSION · Four-space observatory</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+<h1><svg viewBox="0 0 42 42" aria-hidden="true"><path stroke="#ff6d99" d="M4 10L26 3 39 15 36 34 14 39 4 28Z M4 10L16 21 39 15M16 21L14 39M26 3L24 23 4 28M24 23L36 34"/><path stroke="#70edff" d="M11 15L23 10 31 17 30 29 18 32 11 25Z M11 15L19 22 31 17M19 22L18 32"/></svg>DIMENSION</h1>
+<nav><button id="lab" class="on">Shape lab</button><button id="game">4D maze</button></nav>
+<div class="row"><button id="home">Reset</button><button id="help">Guide</button></div>
+</header>
+<main><article>
+<canvas id="sky" aria-label="Interactive geometry. Drag to turn, scroll to zoom."></canvas>
+<section class="top"><div><small id="over"></small><h2 id="title"></h2></div><button id="frame" aria-label="Restore camera">⌖ &nbsp; Recenter</button></section>
+<div id="status" role="status"></div>
+<section class="bottom"><div id="legend"></div><span>Drag to orbit &nbsp; / &nbsp; Scroll to zoom</span></section>
+</article>
+<aside>
+<div id="shapes">
+<small>01 &nbsp; Object</small>
+<div class="row"><button id="Cube">Tesseract</button><button id="Cross">16-cell</button><button id="p24">24-cell</button></div>
+<div class="row stats"><div>Vertices<b id="vertices"></b></div><div>Edges<b id="edges"></b></div><div>Faces <em>4D</em><b id="faces"></b></div></div>
+<small>02 &nbsp; View</small>
+<div class="row"><button id="shadow">Projection</button><button id="slice">Cross section</button></div>
+<label id="eye">Depth<input id="depth" type="range" min="34" max="90"><output id="distance"></output></label>
+<label id="plane">Cut W<input id="height" type="range" min="-21" max="21"><output id="level"></output></label>
+<small>03 &nbsp; Rotation planes</small>
+<label class="">XY<input id="XY" type="range" min="-180" max="180" value="0"><output id="outXY"></output></label>
+<label class="">XZ<input id="XZ" type="range" min="-180" max="180" value="0"><output id="outXZ"></output></label>
+<label class="">YZ<input id="YZ" type="range" min="-180" max="180" value="0"><output id="outYZ"></output></label>
+<label class="four">XW<input id="XW" type="range" min="-180" max="180" value="0"><output id="outXW"></output></label>
+<label class="four">YW<input id="YW" type="range" min="-180" max="180" value="0"><output id="outYW"></output></label>
+<label class="four">ZW<input id="ZW" type="range" min="-180" max="180" value="0"><output id="outZW"></output></label>
+<div class="row"><button id="tilt">Tilt in 4D</button><button class="hot" id="spin">Spin</button></div>
+</div>
+<div id="puzzle" hidden>
+<div class="row"><label>Maze <input type="number" min="1" max="99999" value="17" id="seed"></label><button id="apply">Load</button><button id="next">Next</button></div>
+<small>01 &nbsp; Accessible layers</small>
+<div class="row"><button id="limit0">W = 0</button><button id="limit1">0 – 1</button><button id="limit2">0 – 2</button></div>
+<div class="row stats"><div>Reachable<b id="reach"></b></div><div>Shortest<b id="best"></b></div><div>Moves<b id="count"></b></div></div>
+<small>02 &nbsp; Camera</small>
+<div class="row"><button id="layer">Layer</button><button id="all">All</button><button id="core">Core</button><button id="follow">Follow</button></div>
+<small>03 &nbsp; Move one room</small>
+<div class="axes"><div><b id="atX"></b><button id="upX">X+</button><button id="downX">X−</button></div><div><b id="atY"></b><button id="upY">Y+</button><button id="downY">Y−</button></div><div><b id="atZ"></b><button id="upZ">Z+</button><button id="downZ">Z−</button></div><div><b id="atW"></b><button id="upW">W+</button><button id="downW">W−</button></div></div>
+<div class="row"><button id="undo">Undo</button><button id="hint">Hint</button><button id="auto" class="hot">Auto</button></div>
+<div class="row"><button id="back">Restart</button><button id="csv">Export trail ↓</button></div>
+</div></aside></main>
+<dialog id="guide"><form method="dialog"><button>Close</button></form>
+<small>DIMENSION &nbsp; / &nbsp; Field notes</small>
+<h2>How to see four directions</h2>
+<p>Drag the canvas to turn the camera. The six plane sliders rotate the actual points in order, from XY to ZW. A projection uses W as depth. Separate points may line up in the shadow. The counts include every projected vertex and edge, even if they overlap.</p>
+<p>Switch to Cross section to intersect each face with a fixed W. Green edges bound the cut. Slide past the object to see an empty section. The faces total always describes the original four-dimensional object.</p>
+<h2>Enter the sealed chamber</h2>
+<p>Follow the bright rails from the white marker. The green crystal is at (0, 0, 0, 0). All six ordinary neighbors are blocked. Gold rings change W. All spreads W = 0, 1, 2 from left to right. Core isolates the chamber on your current layer.</p>
+<p>Choose the allowed W range. Changing it restarts the walk. Reachable counts rooms from the start. Shortest counts moves from there. Hint marks the next step from here. Auto walks a shortest route. Stop it to take over.</p>
+<p>Use X, Y, Z, W to step forward. Hold Shift to step back along that axis. Use Backspace to undo. Dim controls show closed directions. Lines that cross in the view need a shared room to connect.</p>
+</dialog>
+<script src="assets/three.min.js"></script><script src="space.js"></script><script src="lens.js"></script><script src="studio.js"></script>
+</body></html>
