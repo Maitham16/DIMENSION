@@ -1,0 +1,7 @@
+const E=require('./space.js')
+const shape=E.poly()
+const m=E.maze(17)
+const result=E.search(m,m.start,Number(process.argv[2]))
+console.log('Corners',shape.points.length,'Edges',shape.edges.length)
+console.log('Reached',result.reached)
+console.log('Exit',result.path.length?result.path.length-1:'sealed')
